@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: spring-ai-embeddings
+
+  ai:
+    openai:
+      base-url: http://localhost:12434/engines
+      api-key: no-key-needed
+      chat:
+        options:
+          model: ai/llama3.2:latest
+      embedding:
+        options:
+          model: docker.io/ai/mxbai-embed-large:latest
+
+    vectorstore:
+      chroma:
+        collection-name: spring-ai-embeddings
+        initialize-schema: true
+        client:
+          host: http://localhost
+          port: 8000
+          username: naresh
+          password: naresh
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
